@@ -1,4 +1,6 @@
-import redisQueueConnection from "../../config/redisQueue.js";
+import { getRedisQueueConnection } from "../../config/redisQueue.js";
+
+const getRedis = () => getRedisQueueConnection();
 import TrackingLink from "../tracking/trackingLink.model.js";
 import Click from "../tracking/click.model.js";
 import Conversion from "../conversions/conversion.model.js";
@@ -10,7 +12,7 @@ export const getTodayStats = async (req, res) => {
   try {
     const date = new Date().toISOString().slice(0, 10);
 
-    const stats = await redisQueueConnection.hgetall(`stats:click:${date}`);
+    const stats = await getRedis().hgetall(`stats:click:${date}`);
 
     res.json({
       success: true,
@@ -24,13 +26,13 @@ export const getTodayStats = async (req, res) => {
 //GET /api/analytics/countries
 export const getCountryStats = async (req, res) => {
   try {
-    const keys = await redisQueueConnection.keys("stats:country:*");
+    const keys = await getRedis().keys("stats:country:*");
 
     const result = {};
 
     for (const key of keys) {
       const country = key.split(":")[2];
-      const clicks = await redisQueueConnection.hget(key, "clicks");
+      const clicks = await getRedis().hget(key, "clicks");
       result[country] = clicks;
     }
 
@@ -43,13 +45,13 @@ export const getCountryStats = async (req, res) => {
 // GET /api/analytics/offers
 export const getOfferStats = async (req, res) => {
   try {
-    const keys = await redisQueueConnection.keys("stats:offer:*");
+    const keys = await getRedis().keys("stats:offer:*");
 
     const result = {};
 
     for (const key of keys) {
       const offerId = key.split(":")[2];
-      const clicks = await redisQueueConnection.hget(key, "clicks");
+      const clicks = await getRedis().hget(key, "clicks");
       result[offerId] = clicks;
     }
 
@@ -62,12 +64,12 @@ export const getOfferStats = async (req, res) => {
 //Get /api/analytics/affiliates
 export const getAdminAnalytics = async (req, res) => {
   try {
-    const keys = await redisQueueConnection.keys("stats:affiliate:*");
+    const keys = await getRedis().keys("stats:affiliate:*");
     const result = {};
 
     for (const key of keys) {
       const affId = key.split(":")[2];
-      const clicks = await redisQueueConnection.hget(key, "clicks");
+      const clicks = await getRedis().hget(key, "clicks");
       result[affId] = clicks;
     }
 
@@ -87,7 +89,7 @@ export const getClickTrends = async (req, res) => {
 
       const date = d.toISOString().slice(0, 10);
       const total =
-        (await redisQueueConnection.hget(`stats:click:${date}`, "total")) || 0;
+        (await getRedis().hget(`stats:click:${date}`, "total")) || 0;
 
       trendData.push({
         date: date.slice(5),

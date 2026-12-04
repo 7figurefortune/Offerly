@@ -3,277 +3,227 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Installation Guide</title>
+  <title>Offerly - Installation Documentation</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    * { font-family: 'Inter', sans-serif; }
-    code, pre { font-family: 'JetBrains Mono', monospace; }
-    .prose { max-width: none; }
+    body { font-family: 'Inter', sans-serif; }
+    .prose h2 { @apply text-2xl font-bold text-gray-900 mt-10 mb-4 pb-2 border-b border-gray-200; }
+    .prose h3 { @apply text-xl font-semibold text-gray-800 mt-8 mb-3; }
+    .prose h4 { @apply text-lg font-medium text-gray-700 mt-6 mb-2; }
+    .prose p { @apply text-gray-600 leading-relaxed mb-4; }
+    .prose ul { @apply list-disc list-inside text-gray-600 mb-4 space-y-2; }
+    .prose ol { @apply list-decimal list-inside text-gray-600 mb-4 space-y-2; }
+    .prose li { @apply leading-relaxed; }
+    .prose code { @apply bg-gray-100 text-indigo-600 px-1.5 py-0.5 rounded text-sm font-mono; }
+    .prose pre { @apply bg-gray-900 text-gray-100 p-4 rounded-lg overflow-x-auto mb-4; }
+    .prose pre code { @apply bg-transparent text-inherit p-0; }
+    .prose a { @apply text-indigo-600 hover:text-indigo-500 underline; }
+    .prose blockquote { @apply border-l-4 border-indigo-500 pl-4 italic text-gray-600 my-4; }
+    .prose table { @apply w-full border-collapse mb-4; }
+    .prose th, .prose td { @apply border border-gray-200 px-4 py-2 text-left; }
+    .prose th { @apply bg-gray-50 font-semibold; }
+    @media print {
+      .no-print { display: none !important; }
+      .prose { max-width: none; }
+      body { background: white; }
+    }
   </style>
 </head>
 <body class="bg-gray-50 min-h-screen">
-  <!-- Navigation -->
-  <nav class="bg-white shadow-sm sticky top-0 z-50 border-b border-gray-200">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+  <nav class="bg-white shadow-sm border-b border-gray-200 no-print">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex justify-between h-16">
         <div class="flex items-center">
-          <h1 class="text-xl font-bold text-gray-900">Installation Guide</h1>
+          <a href="/" class="flex items-center">
+            <svg class="h-8 w-8 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"></path>
+            </svg>
+            <span class="ml-2 text-xl font-bold text-gray-900">Offerly</span>
+          </a>
         </div>
         <div class="flex items-center space-x-4">
-          <a href="/install" class="text-sm text-blue-600 hover:text-blue-500 font-medium">Run Installer</a>
+          <a href="/install" class="text-sm text-indigo-600 hover:text-indigo-500">Run Installer</a>
           <a href="/login" class="text-sm text-gray-600 hover:text-gray-900">Login</a>
         </div>
       </div>
     </div>
   </nav>
 
-  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-    <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
-      <!-- Sidebar -->
-      <aside class="lg:col-span-1">
-        <nav class="sticky top-24 space-y-1" aria-label="Table of contents">
-          <h2 class="px-3 py-2 text-xs font-semibold text-gray-500 uppercase tracking-wider">Contents</h2>
-          <ul class="space-y-1">
-            <li><a href="#prerequisites" class="toc-link block px-3 py-2 text-sm text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-md">Prerequisites</a></li>
-            <li><a href="#server-setup" class="toc-link block px-3 py-2 text-sm text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-md">Server Setup</a></li>
-            <li><a href="#mongodb-setup" class="toc-link block px-3 py-2 text-sm text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-md">MongoDB Setup</a></li>
-            <li><a href="#redis-setup" class="toc-link block px-3 py-2 text-sm text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-md">Redis Setup</a></li>
-            <li><a href="#running-installer" class="toc-link block px-3 py-2 text-sm text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-md">Running the Installer</a></li>
-            <li><a href="#post-install" class="toc-link block px-3 py-2 text-sm text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-md">Post-Install Configuration</a></li>
-            <li><a href="#troubleshooting" class="toc-link block px-3 py-2 text-sm text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-md">Troubleshooting</a></li>
-          </ul>
-        </nav>
-      </aside>
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <header class="mb-12">
+      <h1 class="text-4xl font-bold text-gray-900">Offerly Installation Guide</h1>
+      <p class="mt-4 text-lg text-gray-600">Step-by-step instructions to deploy Offerly on your VPS or container.</p>
+      <div class="mt-6 flex flex-wrap gap-2 text-sm">
+        <span class="px-3 py-1 bg-indigo-100 text-indigo-700 rounded-full">v1.0</span>
+        <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full">Last Updated: December 2026</span>
+      </div>
+    </header>
 
-      <!-- Main Content -->
-      <article class="lg:col-span-3 prose prose-gray lg:prose-xl max-w-none">
-        <section id="prerequisites" class="mb-12">
-          <h2 class="text-2xl font-bold text-gray-900 mb-4 border-b border-gray-200 pb-2">Prerequisites</h2>
-          <p class="text-gray-600 mb-6">Before starting the installation, ensure you have the following installed on your server:</p>
-          
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
-            <div class="bg-white p-4 rounded-lg border border-gray-200">
-              <h3 class="font-semibold text-gray-900 mb-2 flex items-center">
-                <svg class="w-5 h-5 text-green-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-                Node.js 18+
-              </h3>
-              <p class="text-sm text-gray-600">Required for running the application. <a href="https://nodejs.org/" target="_blank" class="text-blue-600 underline">Download</a></p>
-            </div>
-            <div class="bg-white p-4 rounded-lg border border-gray-200">
-              <h3 class="font-semibold text-gray-900 mb-2 flex items-center">
-                <svg class="w-5 h-5 text-green-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-                MongoDB 5.0+
-              </h3>
-              <p class="text-sm text-gray-600">Database server. Can be local or MongoDB Atlas. <a href="https://www.mongodb.com/try/download/community" target="_blank" class="text-blue-600 underline">Download</a></p>
-            </div>
-            <div class="bg-white p-4 rounded-lg border border-gray-200">
-              <h3 class="font-semibold text-gray-900 mb-2 flex items-center">
-                <svg class="w-5 h-5 text-green-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-                Redis 6.0+
-              </h3>
-              <p class="text-sm text-gray-600">In-memory cache/session store. <a href="https://redis.io/download/" target="_blank" class="text-blue-600 underline">Download</a></p>
-            </div>
-            <div class="bg-white p-4 rounded-lg border border-gray-200">
-              <h3 class="font-semibold text-gray-900 mb-2 flex items-center">
-                <svg class="w-5 h-5 text-green-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-                PM2 (recommended)
-              </h3>
-              <p class="text-sm text-gray-600">Process manager for production. <code class="bg-gray-100 px-1 rounded">npm install -g pm2</code></p>
-            </div>
-          </div>
+    <div class="prose max-w-none">
+      <section id="overview">
+        <h2>Overview</h2>
+        <p>Offerly is a multi-role affiliate tracking SaaS built with Node.js, Express, MongoDB, Redis, and React. This guide covers the complete installation process from server preparation to production deployment.</p>
+        <blockquote>
+          <strong>Quick Start:</strong> If you just want to run the web installer, skip to <a href="#web-installer">Running the Web Installer</a>. The installer will guide you through database configuration and admin creation.
+        </blockquote>
+      </section>
 
-          <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
-            <h3 class="font-semibold text-yellow-800 mb-2">⚠ Important Notes</h3>
-            <ul class="text-sm text-yellow-700 space-y-1 list-disc list-inside">
-              <li>The installer requires write access to the project directory to create <code class="bg-yellow-100 px-1 rounded">.env</code></li>
-              <li>After installation, the server <strong>restarts automatically</strong> — ensure PM2/systemd/Docker is configured to restart the process</li>
-              <li>All configuration is stored in <code class="bg-yellow-100 px-1 rounded">.env</code> — keep this file secure</li>
-            </ul>
-          </div>
-        </section>
+      <section id="prerequisites">
+        <h2>Prerequisites</h2>
+        <h3>Server Requirements</h3>
+        <ul>
+          <li><strong>OS:</strong> Ubuntu 20.04+/22.04+, Debian 11+, or similar Linux distribution</li>
+          <li><strong>Node.js:</strong> v18.x or v20.x (LTS recommended)</li>
+          <li><strong>MongoDB:</strong> v5.0+ (local or managed like MongoDB Atlas)</li>
+          <li><strong>Redis:</strong> v6.0+ (local or managed like Redis Cloud, Upstash)</li>
+          <li><strong>Process Manager:</strong> PM2 (recommended) or systemd</li>
+          <li><strong>Reverse Proxy:</strong> Nginx (recommended for production)</li>
+          <li><strong>SSL:</strong> Let's Encrypt (Certbot) or your own certificates</li>
+        </ul>
 
-        <section id="server-setup" class="mb-12">
-          <h2 class="text-2xl font-bold text-gray-900 mb-4 border-b border-gray-200 pb-2">Server Setup</h2>
-          
-          <h3 class="text-xl font-semibold text-gray-900 mb-3">1. Clone the Repository</h3>
-          <pre class="bg-gray-900 text-green-300 p-4 rounded-lg overflow-x-auto"><code>git clone &lt;your-repo-url&gt;
-cd &lt;project-directory&gt;</code></pre>
+        <h3>Minimum Hardware</h3>
+        <table>
+          <thead>
+            <tr><th>Component</th><th>Minimum</th><th>Recommended</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>CPU</td><td>1 vCPU</td><td>2+ vCPU</td></tr>
+            <tr><td>RAM</td><td>1 GB</td><td>2+ GB</td></tr>
+            <tr><td>Disk</td><td>5 GB</td><td>10+ GB SSD</td></tr>
+          </tbody>
+        </table>
+      </section>
 
-          <h3 class="text-xl font-semibold text-gray-900 mt-6 mb-3">2. Install Dependencies</h3>
-          <pre class="bg-gray-900 text-green-300 p-4 rounded-lg overflow-x-auto"><code># Server dependencies
-cd server
-npm install
+      <section id="server-setup">
+        <h2>Server Setup</h2>
+        
+        <h3>1. Update System & Install Dependencies</h3>
+        <pre><code>sudo apt update && sudo apt upgrade -y
+sudo apt install -y curl git build-essential</code></pre>
 
-# Client dependencies (if building frontend)
-cd ../client
+        <h3>2. Install Node.js (via NodeSource)</h3>
+        <pre><code>curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -
+sudo apt install -y nodejs
+node --version  # Should show v20.x.x
+npm --version</code></pre>
+
+        <h3>3. Install MongoDB</h3>
+        <p><strong>Option A: Local MongoDB</strong></p>
+        <pre><code># Ubuntu 22.04
+sudo apt install -y mongodb-org
+sudo systemctl enable mongod
+sudo systemctl start mongod</code></pre>
+        <p><strong>Option B: MongoDB Atlas (Cloud)</strong></p>
+        <ul>
+          <li>Create a free cluster at <a href="https://cloud.mongodb.com" target="_blank">MongoDB Atlas</a></li>
+          <li>Create a database user with read/write permissions</li>
+          <li>Whitelist your server IP (or 0.0.0.0/0 for all)</li>
+          <li>Get connection string: <code>mongodb+srv://user:pass@cluster.mongodb.net/offerly</code></li>
+        </ul>
+
+        <h3>4. Install Redis</h3>
+        <p><strong>Option A: Local Redis</strong></p>
+        <pre><code>sudo apt install -y redis-server
+sudo systemctl enable redis-server
+sudo systemctl start redis-server</code></pre>
+        <p><strong>Option B: Managed Redis (Upstash, Redis Cloud, etc.)</strong></p>
+        <ul>
+          <li>Create a database and get connection URL: <code>redis://default:password@host:port</code></li>
+        </ul>
+
+        <h3>5. Install PM2</h3>
+        <pre><code>sudo npm install -g pm2
+pm2 startup  # Follow the printed command to enable startup on boot</code></pre>
+      </section>
+
+      <section id="application-setup">
+        <h2>Application Setup</h2>
+        
+        <h3>1. Clone Repository</h3>
+        <pre><code>cd /opt
+sudo git clone https://github.com/your-repo/offerly.git
+sudo chown -R $USER:$USER offerly
+cd offerly</code></pre>
+
+        <h3>2. Install Server Dependencies</h3>
+        <pre><code>cd server
+npm install</code></pre>
+
+        <h3>3. Install Client Dependencies & Build</h3>
+        <pre><code>cd ../client
 npm install
 npm run build</code></pre>
+        <p>The build output goes to <code>client/dist/</code>. The Express server serves these static files in production.</p>
 
-          <h3 class="text-xl font-semibold text-gray-900 mt-6 mb-3">3. Start the Server (Install Mode)</h3>
-          <p class="text-gray-600 mb-3">On first run <strong>without a <code class="bg-gray-100 px-1 rounded">.env</code> file</strong>, the server starts in install mode:</p>
-          <pre class="bg-gray-900 text-green-300 p-4 rounded-lg overflow-x-auto"><code>cd server
+        <h3>4. Run the Web Installer</h3>
+        <pre><code>cd ../server
 npm start</code></pre>
-          <p class="text-gray-600 mt-2">The server will start on <code class="bg-gray-100 px-1 rounded">http://localhost:5000</code> (or configured PORT) and serve the installation page at <code class="bg-gray-100 px-1 rounded">/install</code>.</p>
-        </section>
+        <p>Visit <code>http://your-server-ip:5000</code> in your browser. You'll see the installation page.</p>
+      </section>
 
-        <section id="mongodb-setup" class="mb-12">
-          <h2 class="text-2xl font-bold text-gray-900 mb-4 border-b border-gray-200 pb-2">MongoDB Setup</h2>
-          
-          <h3 class="text-xl font-semibold text-gray-900 mb-3">Option A: Local MongoDB</h3>
-          <p class="text-gray-600 mb-3">Install MongoDB locally and start the service:</p>
-          <pre class="bg-gray-900 text-green-300 p-4 rounded-lg overflow-x-auto"><code># Ubuntu/Debian
-sudo apt update && sudo apt install -y mongodb
-sudo systemctl start mongodb
-sudo systemctl enable mongodb
+      <section id="web-installer">
+        <h2>Running the Web Installer</h2>
+        <p>The web installer is a guided setup that validates your database connections and creates the initial configuration.</p>
 
-# macOS (Homebrew)
-brew tap mongodb/brew
-brew install mongodb-community
-brew services start mongodb/brew/mongodb-community</code></pre>
-          <p class="text-gray-600 mt-3">Default connection URI: <code class="bg-gray-100 px-1 rounded">mongodb://localhost:27017/your-db-name</code></p>
+        <h3>Step 1: Access Installer</h3>
+        <p>Open <code>http://your-server-ip:5000</code> (or <code>http://localhost:5000</code> locally). You'll see the Offerly Installation page.</p>
 
-          <h3 class="text-xl font-semibold text-gray-900 mt-6 mb-3">Option B: MongoDB Atlas (Cloud)</h3>
-          <ol class="list-decimal list-inside text-gray-600 space-y-2">
-            <li>Create an account at <a href="https://www.mongodb.com/atlas" target="_blank" class="text-blue-600 underline">MongoDB Atlas</a></li>
-            <li>Create a new cluster (free tier available)</li>
-            <li>Create a database user with read/write permissions</li>
-            <li>Whitelist your server IP (or 0.0.0.0/0 for all)</li>
-            <li>Get the connection string from "Connect → Drivers"</li>
-          </ol>
-          <p class="text-gray-600 mt-3">Connection URI format:</p>
-          <pre class="bg-gray-900 text-green-300 p-4 rounded-lg overflow-x-auto"><code>mongodb+srv://&lt;username&gt;:&lt;password&gt;@&lt;cluster&gt;.mongodb.net/&lt;dbname&gt;?retryWrites=true&w=majority</code></pre>
+        <h3>Step 2: Configure Database Connections</h3>
+        <p>Enter your MongoDB and Redis connection URIs:</p>
+        <ul>
+          <li><strong>MongoDB URI:</strong> <code>mongodb://localhost:27017/offerly</code> (local) or <code>mongodb+srv://user:pass@cluster.mongodb.net/offerly</code> (Atlas)</li>
+          <li><strong>Redis URI:</strong> <code>redis://localhost:6379</code> (local) or <code>redis://default:password@host:port</code> (managed)</li>
+        </ul>
+        <p>Click <strong>Test Connections</strong>. The installer will verify both connections with a 5-second timeout.</p>
 
-          <div class="bg-blue-50 border border-blue-200 rounded-lg p-4 mt-4">
-            <h3 class="font-semibold text-blue-800 mb-2">💡 Tips</h3>
-            <ul class="text-sm text-blue-700 space-y-1 list-disc list-inside">
-              <li>Replace <code class="bg-blue-100 px-1 rounded">&lt;password&gt;</code> with your actual database user password</li>
-              <li>Use a dedicated database name (e.g., <code class="bg-blue-100 px-1 rounded">myapp_production</code>)</li>
-              <li>Enable TLS/SSL (default on Atlas)</li>
-            </ul>
-          </div>
-        </section>
+        <h3>Step 3: Create Admin Account</h3>
+        <p>Once connections are validated, fill in the admin account details:</p>
+        <ul>
+          <li><strong>Full Name:</strong> Your name</li>
+          <li><strong>Email:</strong> Your admin login email</li>
+          <li><strong>Password:</strong> Minimum 6 characters</li>
+        </ul>
+        <p>Click <strong>Complete Installation</strong>.</p>
 
-        <section id="redis-setup" class="mb-12">
-          <h2 class="text-2xl font-bold text-gray-900 mb-4 border-b border-gray-200 pb-2">Redis Setup</h2>
-          
-          <h3 class="text-xl font-semibold text-gray-900 mb-3">Option A: Local Redis</h3>
-          <p class="text-gray-600 mb-3">Install and start Redis locally:</p>
-          <pre class="bg-gray-900 text-green-300 p-4 rounded-lg overflow-x-auto"><code># Ubuntu/Debian
-sudo apt update && sudo apt install -y redis-server
-sudo systemctl start redis-server
-sudo systemctl enable redis-server
+        <h3>Step 4: Automatic Restart</h3>
+        <p>The server will write the <code>.env</file> file, create the admin user, and automatically restart. This takes about 5 seconds.</p>
+        <blockquote>
+          <strong>Important:</strong> Your process manager (PM2/systemd) must be configured to auto-restart the application. The installer calls <code>process.exit(0)</code> after success.
+        </blockquote>
+      </section>
 
-# macOS (Homebrew)
-brew install redis
-brew services start redis</code></pre>
-          <p class="text-gray-600 mt-3">Default connection URI: <code class="bg-gray-100 px-1 rounded">redis://localhost:6379</code></p>
-
-          <h3 class="text-xl font-semibold text-gray-900 mt-6 mb-3">Option B: Redis with Password</h3>
-          <p class="text-gray-600 mb-3">Edit <code class="bg-gray-100 px-1 rounded">/etc/redis/redis.conf</code>:</p>
-          <pre class="bg-gray-900 text-green-300 p-4 rounded-lg overflow-x-auto"><code>requirepass your-strong-password
-bind 0.0.0.0  # Allow external connections (adjust as needed)</code></pre>
-          <p class="text-gray-600 mt-3">Restart Redis:</p>
-          <pre class="bg-gray-900 text-green-300 p-4 rounded-lg overflow-x-auto"><code>sudo systemctl restart redis-server</code></pre>
-          <p class="text-gray-600 mt-3">Connection URI: <code class="bg-gray-100 px-1 rounded">redis://:your-strong-password@localhost:6379</code></p>
-
-          <h3 class="text-xl font-semibold text-gray-900 mt-6 mb-3">Option C: Managed Redis (Cloud)</h3>
-          <p class="text-gray-600 mb-3">Use services like:</p>
-          <ul class="list-disc list-inside text-gray-600 space-y-1">
-            <li><a href="https://redis.com/try-free/" target="_blank" class="text-blue-600 underline">Redis Cloud</a> (free tier available)</li>
-            <li><a href="https://aws.amazon.com/elasticache/" target="_blank" class="text-blue-600 underline">AWS ElastiCache</a></li>
-            <li><a href="https://cloud.google.com/memorystore" target="_blank" class="text-blue-600 underline">Google Cloud Memorystore</a></li>
-            <li><a href="https://azure.microsoft.com/en-us/services/cache/" target="_blank" class="text-blue-600 underline">Azure Cache for Redis</a></li>
-          </ul>
-          <p class="text-gray-600 mt-3">Connection URI format: <code class="bg-gray-100 px-1 rounded">redis://:password@host:port</code> or <code class="bg-gray-100 px-1 rounded">rediss://:password@host:port</code> (TLS)</p>
-        </section>
-
-        <section id="running-installer" class="mb-12">
-          <h2 class="text-2xl font-bold text-gray-900 mb-4 border-b border-gray-200 pb-2">Running the Installer</h2>
-          
-          <p class="text-gray-600 mb-6">Once your server is running in install mode, open your browser and navigate to:</p>
-          <div class="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-6">
-            <code class="text-lg font-mono text-blue-800">http://your-server-ip:5000/install</code>
-          </div>
-
-          <h3 class="text-xl font-semibold text-gray-900 mb-3">Installation Form Fields</h3>
-          <dl class="space-y-4 text-gray-600">
-            <div class="bg-white p-4 rounded-lg border border-gray-200">
-              <dt class="font-semibold text-gray-900">MongoDB URI</dt>
-              <dd class="text-sm mt-1">Your MongoDB connection string (see <a href="#mongodb-setup" class="text-blue-600 underline">MongoDB Setup</a>)</dd>
-            </div>
-            <div class="bg-white p-4 rounded-lg border border-gray-200">
-              <dt class="font-semibold text-gray-900">Redis URI</dt>
-              <dd class="text-sm mt-1">Your Redis connection string (see <a href="#redis-setup" class="text-blue-600 underline">Redis Setup</a>)</dd>
-            </div>
-            <div class="bg-white p-4 rounded-lg border border-gray-200">
-              <dt class="font-semibold text-gray-900">Admin Name</dt>
-              <dd class="text-sm mt-1">Display name for the initial admin user</dd>
-            </div>
-            <div class="bg-white p-4 rounded-lg border border-gray-200">
-              <dt class="font-semibold text-gray-900">Admin Email</dt>
-              <dd class="text-sm mt-1">Email for the admin account (used for login)</dd>
-            </div>
-            <div class="bg-white p-4 rounded-lg border border-gray-200">
-              <dt class="font-semibold text-gray-900">Admin Password</dt>
-              <dd class="text-sm mt-1">Minimum 6 characters. Store securely!</dd>
-            </div>
-          </dl>
-
-          <h3 class="text-xl font-semibold text-gray-900 mt-6 mb-3">Installation Steps</h3>
-          <ol class="list-decimal list-inside space-y-4 text-gray-600">
-            <li>Enter your MongoDB URI and Redis URI</li>
-            <li>Click <strong>"Validate & Install"</strong> — the system tests both connections</li>
-            <li>If validation succeeds, fill in the admin user details</li>
-            <li>Click <strong>"Complete Installation"</strong></li>
-            <li>The server writes <code class="bg-gray-100 px-1 rounded">.env</code>, creates the admin user, and <strong>restarts</strong></li>
-            <li>After restart (3-5 seconds), you'll be redirected to <code class="bg-gray-100 px-1 rounded">/login</code></li>
-          </ol>
-
-          <div class="bg-green-50 border border-green-200 rounded-lg p-4 mt-6">
-            <h3 class="font-semibold text-green-800 mb-2">✓ Success Indicators</h3>
-            <ul class="text-sm text-green-700 space-y-1 list-disc list-inside">
-              <li>Green checkmark after validation</li>
-              <li>"Installation completed! The server is restarting..." message</li>
-              <li>Automatic redirect to login page</li>
-              <li><code class="bg-green-100 px-1 rounded">.env</code> file created in server root</li>
-            </ul>
-          </div>
-        </section>
-
-        <section id="post-install" class="mb-12">
-          <h2 class="text-2xl font-bold text-gray-900 mb-4 border-b border-gray-200 pb-2">Post-Install Configuration</h2>
-          
-          <h3 class="text-xl font-semibold text-gray-900 mb-3">1. PM2 Process Management (Recommended)</h3>
-          <p class="text-gray-600 mb-3">Create a PM2 ecosystem file:</p>
-          <pre class="bg-gray-900 text-green-300 p-4 rounded-lg overflow-x-auto"><code># ecosystem.config.js
-module.exports = {
+      <section id="post-install">
+        <h2>Post-Installation: Production Setup</h2>
+        
+        <h3>1. Configure PM2</h3>
+        <p>Create <code>ecosystem.config.js</code> in the server directory:</p>
+        <pre><code>module.exports = {
   apps: [{
-    name: 'myapp',
-    script: './server/index.js',
-    cwd: '/path/to/project',
-    instances: 1,
-    autorestart: true,
-    watch: false,
-    max_memory_restart: '1G',
+    name: 'offerly',
+    script: 'index.js',
+    cwd: '/opt/offerly/server',
     env: {
       NODE_ENV: 'production',
       PORT: 5000
     },
-    error_file: './logs/pm2-error.log',
-    out_file: './logs/pm2-out.log',
-    log_file: './logs/pm2-combined.log',
-    time: true
+    error_file: '/var/log/offerly/error.log',
+    out_file: '/var/log/offerly/out.log',
+    log_file: '/var/log/offerly/combined.log',
+    time: true,
+    max_memory_restart: '500M',
+    restart_delay: 5000
   }]
 };</code></pre>
-          <p class="text-gray-600 mt-3">Start with PM2:</p>
-          <pre class="bg-gray-900 text-green-300 p-4 rounded-lg overflow-x-auto"><code>pm2 start ecosystem.config.js
-pm2 save
-pm2 startup  # Follow instructions to enable auto-start on boot</code></pre>
+        <pre><code>sudo mkdir -p /var/log/offerly
+pm2 start ecosystem.config.js
+pm2 save</code></pre>
 
-          <h3 class="text-xl font-semibold text-gray-900 mt-6 mb-3">2. Nginx Reverse Proxy</h3>
-          <p class="text-gray-600 mb-3">Example Nginx configuration:</p>
-          <pre class="bg-gray-900 text-green-300 p-4 rounded-lg overflow-x-auto"><code>server {
+        <h3>2. Configure Nginx Reverse Proxy</h3>
+        <pre><code>sudo apt install -y nginx
+sudo nano /etc/nginx/sites-available/offerly</code></pre>
+        <p>Add this configuration:</p>
+        <pre><code>server {
     listen 80;
     server_name your-domain.com;
 
@@ -287,149 +237,142 @@ pm2 startup  # Follow instructions to enable auto-start on boot</code></pre>
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
         proxy_set_header X-Forwarded-Proto $scheme;
         proxy_cache_bypass $http_upgrade;
-        
-        # For WebSocket support
-        proxy_read_timeout 86400;
+        proxy_read_timeout 90s;
+        proxy_send_timeout 90s;
     }
 }</code></pre>
+        <pre><code>sudo ln -s /etc/nginx/sites-available/offerly /etc/nginx/sites-enabled/
+sudo nginx -t
+sudo systemctl reload nginx</code></pre>
 
-          <h3 class="text-xl font-semibold text-gray-900 mt-6 mb-3">3. SSL with Let's Encrypt</h3>
-          <pre class="bg-gray-900 text-green-300 p-4 rounded-lg overflow-x-auto"><code>sudo certbot --nginx -d your-domain.com</code></pre>
+        <h3>3. Enable HTTPS with Let's Encrypt</h3>
+        <pre><code>sudo apt install -y certbot python3-certbot-nginx
+sudo certbot --nginx -d your-domain.com
+# Follow prompts, select redirect HTTP to HTTPS</code></pre>
 
-          <h3 class="text-xl font-semibold text-gray-900 mt-6 mb-3">4. Firewall</h3>
-          <pre class="bg-gray-900 text-green-300 p-4 rounded-lg overflow-x-auto"><code># Allow HTTP/HTTPS
-sudo ufw allow 'Nginx Full'
-sudo ufw enable</code></pre>
+        <h3>4. Verify Installation</h3>
+        <ul>
+          <li>Visit <code>https://your-domain.com</code> - should redirect to login</li>
+          <li>Login with your admin credentials</li>
+          <li>Visit <code>https://your-domain.com/Documentation.html</code> - this page should still work</li>
+        </ul>
+      </section>
 
-          <h3 class="text-xl font-semibold text-gray-900 mt-6 mb-3">5. Environment Variables Reference</h3>
-          <p class="text-gray-600 mb-3">The installer creates <code class="bg-gray-100 px-1 rounded">.env</code> with these variables:</p>
-          <table class="w-full text-sm text-left text-gray-600 border border-gray-200 rounded-lg overflow-hidden">
-            <thead class="bg-gray-100 text-gray-900">
-              <tr><th class="p-3 border-b border-gray-200">Variable</th><th class="p-3 border-b border-gray-200">Description</th><th class="p-3 border-b border-gray-200">Example</th></tr>
-            </thead>
-            <tbody>
-              <tr class="border-t border-gray-200"><td class="p-3 font-mono">MONGO_URI</td><td class="p-3">MongoDB connection string</td><td class="p-3 font-mono">mongodb://localhost:27017/app</td></tr>
-              <tr class="border-t border-gray-200"><td class="p-3 font-mono">REDIS_URL</td><td class="p-3">Redis connection string</td><td class="p-3 font-mono">redis://localhost:6379</td></tr>
-              <tr class="border-t border-gray-200"><td class="p-3 font-mono">JWT_SECRET</td><td class="p-3">Auto-generated 64-char secret</td><td class="p-3 font-mono">a1b2c3d4...</td></tr>
-              <tr class="border-t border-gray-200"><td class="p-3 font-mono">PORT</td><td class="p-3">Server port</td><td class="p-3 font-mono">5000</td></tr>
-              <tr class="border-t border-gray-200"><td class="p-3 font-mono">NODE_ENV</td><td class="p-3">Environment mode</td><td class="p-3 font-mono">production</td></tr>
-              <tr class="border-t border-gray-200"><td class="p-3 font-mono">CLIENT_URL</td><td class="p-3">Frontend URL for CORS</td><td class="p-3 font-mono">https://app.example.com</td></tr>
-            </tbody>
-          </table>
-        </section>
+      <section id="configuration">
+        <h2>Configuration Reference</h2>
+        <p>The <code>.env</code> file created by the installer contains:</p>
+        <table>
+          <thead>
+            <tr><th>Variable</th><th>Description</th><th>Example</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>MONGO_URI</td><td>MongoDB connection string</td><td>mongodb://localhost:27017/offerly</td></tr>
+            <tr><td>REDIS_URI</td><td>Redis connection string</td><td>redis://localhost:6379</td></tr>
+            <tr><td>JWT_SECRET</td><td>Auto-generated 64-char secret</td><td>(auto-generated)</td></tr>
+            <tr><td>PORT</td><td>Server port</td><td>5000</td></tr>
+            <tr><td>NODE_ENV</td><td>Environment mode</td><td>production</td></tr>
+            <tr><td>CLIENT_URL</td><td>Frontend URL for CORS</td><td>https://your-domain.com</td></tr>
+          </tbody>
+        </table>
+        <p>You can manually edit <code>server/.env</code> after installation. Restart the server for changes to take effect: <code>pm2 restart offerly</code></p>
+      </section>
 
-        <section id="troubleshooting" class="mb-12">
-          <h2 class="text-2xl font-bold text-gray-900 mb-4 border-b border-gray-200 pb-2">Troubleshooting</h2>
-          
-          <div class="space-y-6">
-            <div class="bg-white p-6 rounded-lg border border-gray-200">
-              <h3 class="font-semibold text-gray-900 mb-2 flex items-center">
-                <svg class="w-5 h-5 text-red-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
-                MongoDB Connection Failed
-              </h3>
-              <ul class="text-sm text-gray-600 space-y-1 list-disc list-inside">
-                <li>Verify MongoDB is running: <code class="bg-gray-100 px-1 rounded">systemctl status mongodb</code></li>
-                <li>Check URI format — include database name at the end</li>
-                <li>For Atlas: ensure IP is whitelisted and username/password are correct</li>
-                <li>Test with <code class="bg-gray-100 px-1 rounded">mongosh "your-uri"</code> from the server</li>
-              </ul>
-            </div>
+      <section id="troubleshooting">
+        <h2>Troubleshooting</h2>
 
-            <div class="bg-white p-6 rounded-lg border border-gray-200">
-              <h3 class="font-semibold text-gray-900 mb-2 flex items-center">
-                <svg class="w-5 h-5 text-red-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
-                Redis Connection Failed
-              </h3>
-              <ul class="text-sm text-gray-600 space-y-1 list-disc list-inside">
-                <li>Verify Redis is running: <code class="bg-gray-100 px-1 rounded">systemctl status redis-server</code></li>
-                <li>Test with <code class="bg-gray-100 px-1 rounded">redis-cli -u "your-uri" ping</code> (should return PONG)</li>
-                <li>If using password: ensure <code class="bg-gray-100 px-1 rounded">requirepass</code> is set in redis.conf</li>
-                <li>Check firewall: port 6379 must be accessible</li>
-              </ul>
-            </div>
+        <h3>Installer: "MongoDB Connection failed"</h3>
+        <ul>
+          <li>Verify MongoDB is running: <code>sudo systemctl status mongod</code></li>
+          <li>Check connection string format (include database name)</li>
+          <li>For Atlas: ensure IP is whitelisted, user has correct permissions</li>
+          <li>Test manually: <code>mongosh "your-connection-string"</code></li>
+        </ul>
 
-            <div class="bg-white p-6 rounded-lg border border-gray-200">
-              <h3 class="font-semibold text-gray-900 mb-2 flex items-center">
-                <svg class="w-5 h-5 text-red-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
-                Permission Denied Writing .env
-              </h3>
-              <ul class="text-sm text-gray-600 space-y-1 list-disc list-inside">
-                <li>Ensure the user running Node.js has write permission to the project directory</li>
-                <li>Fix with: <code class="bg-gray-100 px-1 rounded">chown -R $USER:$USER /path/to/project</code></li>
-                <li>Or run: <code class="bg-gray-100 px-1 rounded">chmod 755 /path/to/project</code></li>
-              </ul>
-            </div>
+        <h3>Installer: "Redis Connection failed"</h3>
+        <ul>
+          <li>Verify Redis is running: <code>sudo systemctl status redis-server</code></li>
+          <li>Check connection string format: <code>redis://[:password@]host:port[/db]</code></li>
+          <li>Test manually: <code>redis-cli -u "your-redis-uri" ping</code></li>
+        </ul>
 
-            <div class="bg-white p-6 rounded-lg border border-gray-200">
-              <h3 class="font-semibold text-gray-900 mb-2 flex items-center">
-                <svg class="w-5 h-5 text-red-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
-                Server Doesn't Restart After Install
-              </h3>
-              <ul class="text-sm text-gray-600 space-y-1 list-disc list-inside">
-                <li>The installer calls <code class="bg-gray-100 px-1 rounded">process.exit(0)</code> — a process manager must restart it</li>
-                <li>With PM2: ensure <code class="bg-gray-100 px-1 rounded">autorestart: true</code> in ecosystem config</li>
-                <li>With systemd: ensure <code class="bg-gray-100 px-1 rounded">Restart=always</code> in service file</li>
-                <li>With Docker: ensure <code class="bg-gray-100 px-1 rounded">restart: unless-stopped</code> in docker-compose</li>
-              </ul>
-            </div>
+        <h3>Server won't start after installation</h3>
+        <ul>
+          <li>Check PM2 logs: <code>pm2 logs offerly</code></li>
+          <li>Verify <code>.env</code> file exists in <code>server/</code> directory</li>
+          <li>Ensure all required env vars are set</li>
+          <li>Check port 5000 isn't already in use: <code>sudo lsof -i :5000</code></li>
+        </ul>
 
-            <div class="bg-white p-6 rounded-lg border border-gray-200">
-              <h3 class="font-semibold text-gray-900 mb-2 flex items-center">
-                <svg class="w-5 h-5 text-red-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
-                CORS Errors During Installation
-              </h3>
-              <ul class="text-sm text-gray-600 space-y-1 list-disc list-inside">
-                <li>Install API uses permissive CORS (<code class="bg-gray-100 px-1 rounded">origin: true</code>)</li>
-                <li>Access install page via the same origin as API calls</li>
-                <li>If using IP address, ensure you access via IP (not localhost)</li>
-                <li>Check browser console for specific CORS error details</li>
-              </ul>
-            </div>
+        <h3>CORS errors in browser</h3>
+        <ul>
+          <li>Ensure <code>CLIENT_URL</code> in <code>.env</code> matches your domain exactly</li>
+          <li>Include protocol: <code>https://your-domain.com</code> (no trailing slash)</li>
+          <li>Restart server after changing: <code>pm2 restart offerly</code></li>
+        </ul>
 
-            <div class="bg-white p-6 rounded-lg border border-gray-200">
-              <h3 class="font-semibold text-gray-900 mb-2 flex items-center">
-                <svg class="w-5 h-5 text-red-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
-                Admin User Already Exists
-              </h3>
-              <ul class="text-sm text-gray-600 space-y-1 list-disc list-inside">
-                <li>This shouldn't happen in install mode (no .env = fresh DB)</li>
-                <li>If re-running install, drop the database first or use a different DB name</li>
-                <li>Or manually delete the user from MongoDB: <code class="bg-gray-100 px-1 rounded">db.users.deleteOne({email: "admin@example.com"})</code></li>
-              </ul>
-            </div>
-          </div>
-        </section>
+        <h3>Admin login not working</h3>
+        <ul>
+          <li>Verify admin user was created: <code>mongosh offerly --eval "db.users.find({role:'admin'})"</code></li>
+          <li>Check password meets minimum 6 characters</li>
+          <li>Clear browser cookies and try again</li>
+        </ul>
 
-        <footer class="border-t border-gray-200 pt-8 mt-12">
-          <p class="text-center text-gray-500 text-sm">
-            Installation Guide • Accessible anytime at <code class="bg-gray-100 px-1 rounded">/Documentation.html</code>
-          </p>
-          <p class="text-center text-gray-400 text-xs mt-2">
-            After installation, this page remains available for reference.
-          </p>
-        </footer>
-      </article>
+        <h3>Worker process not running</h3>
+        <ul>
+          <li>Start worker separately: <code>pm2 start npm --name "offerly-worker" -- run worker</code></li>
+          <li>Or add to ecosystem.config.js as a second app</li>
+        </ul>
+      </section>
+
+      <section id="updates">
+        <h2>Updating Offerly</h2>
+        <pre><code>cd /opt/offerly
+git pull
+cd server && npm install
+cd ../client && npm install && npm run build
+pm2 restart offerly</code></pre>
+        <p>Database migrations (if any) run automatically on startup via Mongoose auto-index.</p>
+      </section>
+
+      <section id="backup">
+        <h2>Backup & Recovery</h2>
+        
+        <h3>Database Backup</h3>
+        <pre><code># MongoDB
+mongodump --uri="mongodb://localhost:27017/offerly" --out=/backups/mongo-$(date +%F)
+
+# Redis (RDB snapshot)
+redis-cli -u "redis://localhost:6379" BGSAVE
+cp /var/lib/redis/dump.rdb /backups/redis-$(date +%F).rdb</code></pre>
+
+        <h3>Configuration Backup</h3>
+        <pre><code>cp /opt/offerly/server/.env /backups/env-$(date +%F)</code></pre>
+      </section>
+
+      <section id="support">
+        <h2>Support & Resources</h2>
+        <ul>
+          <li><strong>Documentation:</strong> This page (<code>/Documentation.html</code>)</li>
+          <li><strong>Architecture:</strong> <code>/ARCHITECTURE.md</code> in the repository</li>
+          <li><strong>Issues:</strong> GitHub Issues for bug reports and feature requests</li>
+        </ul>
+      </section>
     </div>
+
+    <footer class="mt-16 pt-8 border-t border-gray-200 text-center text-sm text-gray-500 no-print">
+      <p>Offerly Affiliate Tracking Platform &copy; 2026</p>
+      <p class="mt-2"><a href="/Documentation.html" class="text-indigo-600 hover:text-indigo-500">Print this page</a> | <a href="/install" class="text-indigo-600 hover:text-indigo-500 ml-2">Run Installer</a></p>
+    </footer>
   </main>
 
   <script>
-    // Highlight active TOC link on scroll
-    const sections = document.querySelectorAll('article section[id]');
-    const tocLinks = document.querySelectorAll('.toc-link');
-    
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          tocLinks.forEach(link => {
-            link.classList.toggle('bg-blue-50', link.getAttribute('href') === '#' + entry.target.id);
-            link.classList.toggle('text-blue-700', link.getAttribute('href') === '#' + entry.target.id);
-            link.classList.toggle('font-medium', link.getAttribute('href') === '#' + entry.target.id);
-          });
-        }
-      });
-    }, { rootMargin: '-100px 0px -66%' });
-    
-    sections.forEach(section => observer.observe(section));
+    // Print functionality
+    document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key === 'p') {
+        e.preventDefault();
+        window.print();
+      }
+    });
   </script>
 </body>
 </html>

@@ -1,69 +1,67 @@
-import { validateConnections, writeEnvFile, createAdminUser } from "./install.service.js";
-import logger from "../../config/logger.js";
+import asyncHandler from "../../utils/asyncHandler.js";
+import ApiResponse from "../../utils/ApiResponse.js";
+import ApiError from "../../utils/ApiError.js";
+import {
+  validateConnections,
+  writeEnvFile,
+  createAdminUser,
+  runMigrations,
+} from "./install.service.js";
 
-export const getInstallStatus = (req, res) => {
-  res.json({ installed: false });
-};
+export const getInstallStatus = asyncHandler(async (req, res) => {
+  res.status(200).json(
+    new ApiResponse(200, { installed: false }, "Install mode active")
+  );
+});
 
-export const validateInstall = async (req, res) => {
+export const validateInstallConfig = asyncHandler(async (req, res) => {
   const { mongoUri, redisUri } = req.body;
 
   if (!mongoUri || !redisUri) {
-    return res.status(400).json({
-      valid: false,
-      errors: { general: "MongoDB URI and Redis URI are required" },
-    });
+    throw new ApiError(400, "MongoDB URI and Redis URI are required");
   }
 
-  try {
-    const result = await validateConnections(mongoUri, redisUri);
-    res.json(result);
-  } catch (error) {
-    logger.error("Validation error:", error.message);
-    res.status(500).json({
-      valid: false,
-      errors: { general: "Validation failed" },
-    });
-  }
-};
+  const result = await validateConnections(mongoUri, redisUri);
 
-export const completeInstall = async (req, res) => {
+  if (!result.valid) {
+    return res.status(400).json(
+      new ApiResponse(400, { valid: false, errors: result.errors }, "Connection validation failed")
+    );
+  }
+
+  res.status(200).json(
+    new ApiResponse(200, { valid: true }, "Connections validated successfully")
+  );
+});
+
+export const completeInstallation = asyncHandler(async (req, res) => {
   const { mongoUri, redisUri, admin } = req.body;
 
-  if (!mongoUri || !redisUri || !admin?.name || !admin?.email || !admin?.password) {
-    return res.status(400).json({
-      success: false,
-      message: "All fields are required",
-    });
+  if (!mongoUri || !redisUri || !admin) {
+    throw new ApiError(400, "MongoDB URI, Redis URI, and admin data are required");
   }
 
-  try {
-    // Write .env file
-    writeEnvFile({ mongoUri, redisUri, origin: req.headers.origin });
-
-    // Connect to databases with new config
-    const { connectDB } = await import("../../config/db.js");
-    const { connectRedis } = await import("../../config/redis.js");
-    await connectDB(mongoUri);
-    await connectRedis(redisUri);
-
-    // Create admin user
-    await createAdminUser(admin);
-
-    logger.info("Installation completed successfully, restarting server...");
-
-    // Send response before exiting
-    res.json({ success: true });
-
-    // Allow response to be sent before exiting
-    setTimeout(() => {
-      process.exit(0);
-    }, 100);
-  } catch (error) {
-    logger.error("Installation failed:", error.message);
-    res.status(500).json({
-      success: false,
-      message: error.message || "Installation failed",
-    });
+  if (!admin.name || !admin.email || !admin.password) {
+    throw new ApiError(400, "Admin name, email, and password are required");
   }
-};
+
+  if (admin.password.length < 6) {
+    throw new ApiError(400, "Password must be at least 6 characters");
+  }
+
+  const origin = req.headers.origin || req.headers.referer || "http://localhost:5173";
+
+  writeEnvFile({ mongoUri, redisUri, clientUrl: origin }, origin);
+
+  await runMigrations();
+
+  await createAdminUser(admin);
+
+  res.status(200).json(
+    new ApiResponse(200, { success: true }, "Installation complete. Server restarting...")
+  );
+
+  setTimeout(() => {
+    process.exit(0);
+  }, 1000);
+});

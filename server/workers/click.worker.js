@@ -1,7 +1,7 @@
 import dotenv from "dotenv";
 dotenv.config();
 import { Worker } from "bullmq";
-import redisConnection from "../config/redisQueue.js";
+import { getRedisQueueConnection } from "../config/redisQueue.js";
 import mongoose from "mongoose";
 import geoip from "geoip-lite";
 import { createRequire } from "module";
@@ -61,7 +61,7 @@ const worker = new Worker(
 
     await incrementClickStats(clickDoc);
   },
-  { connection: redisConnection },
+  { connection: getRedisQueueConnection() },
 );
 
 worker.on("completed", (job) => {

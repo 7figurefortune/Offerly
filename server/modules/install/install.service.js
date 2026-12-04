@@ -1,101 +1,92 @@
+import mongoose from "mongoose";
+import { createClient } from "redis";
 import crypto from "crypto";
 import fs from "fs";
 import path from "path";
-import { connectDB } from "../../config/db.js";
-import { connectRedis } from "../../config/redis.js";
 import User from "../user/user.model.js";
 import logger from "../../config/logger.js";
 
-const ENV_FILE_PATH = path.resolve(".env");
+const ENV_PATH = path.resolve(process.cwd(), ".env");
 
 export const validateConnections = async (mongoUri, redisUri) => {
   const errors = {};
 
-  // Validate MongoDB connection
-  try {
-    const conn = await Promise.race([
-      connectDB(mongoUri),
-      new Promise((_, reject) =>
-        setTimeout(() => reject(new Error("Connection timeout")), 5000)
-      ),
-    ]);
-    await conn.close();
-  } catch (error) {
-    errors.mongo = error.message;
-  }
+  const mongoPromise = (async () => {
+    try {
+      const conn = await mongoose.connect(mongoUri, {
+        serverSelectionTimeoutMS: 5000,
+      });
+      await conn.connection.close();
+      return true;
+    } catch (err) {
+      errors.mongo = err.message;
+      return false;
+    }
+  })();
 
-  // Validate Redis connection
-  try {
-    const client = await Promise.race([
-      connectRedis(redisUri),
-      new Promise((_, reject) =>
-        setTimeout(() => reject(new Error("Connection timeout")), 5000)
-      ),
-    ]);
-    await client.quit();
-  } catch (error) {
-    errors.redis = error.message;
-  }
+  const redisPromise = (async () => {
+    try {
+      const client = createClient({ url: redisUri });
+      await client.connect();
+      await client.ping();
+      await client.quit();
+      return true;
+    } catch (err) {
+      errors.redis = err.message;
+      return false;
+    }
+  })();
+
+  const [mongoOk, redisOk] = await Promise.all([mongoPromise, redisPromise]);
 
   return {
-    valid: Object.keys(errors).length === 0,
-    errors: Object.keys(errors).length > 0 ? errors : undefined,
+    valid: mongoOk && redisOk,
+    errors: Object.keys(errors).length ? errors : undefined,
   };
 };
 
-export const writeEnvFile = (config) => {
-  const { mongoUri, redisUri, origin } = config;
-
+export const writeEnvFile = (config, requestOrigin) => {
   const jwtSecret = crypto.randomBytes(32).toString("hex");
-  const port = process.env.PORT || 5000;
-  const clientUrl = origin || `http://localhost:5173`;
+  const clientUrl = config.clientUrl || requestOrigin || "http://localhost:5173";
 
   const envContent = `# Database
-MONGO_URI=${mongoUri}
-REDIS_URL=${redisUri}
-
-# Security
-JWT_SECRET=${jwtSecret}
+MONGO_URI=${config.mongoUri}
+REDIS_URI=${config.redisUri}
 
 # Server
-PORT=${port}
+PORT=5000
 NODE_ENV=production
 
-# Client
+# Auth
+JWT_SECRET=${jwtSecret}
+
+# Client URL (for CORS)
 CLIENT_URL=${clientUrl}
 `;
 
-  try {
-    fs.writeFileSync(ENV_FILE_PATH, envContent, { mode: 0o600 });
-    logger.info(".env file written successfully");
-  } catch (error) {
-    logger.error("Failed to write .env file:", error.message);
-    throw new Error(`Failed to write .env file: ${error.message}`);
-  }
+  fs.writeFileSync(ENV_PATH, envContent, { mode: 0o600 });
+  logger.info(".env file created successfully");
 };
 
 export const createAdminUser = async (adminData) => {
-  const { name, email, password } = adminData;
-
-  const existingUser = await User.findOne({ email });
-  if (existingUser) {
+  const existing = await User.findOne({ email: adminData.email.toLowerCase() });
+  if (existing) {
     throw new Error("Admin user with this email already exists");
   }
 
-  const admin = await User.create({
-    name,
-    email,
-    password,
+  const user = await User.create({
+    name: adminData.name,
+    email: adminData.email.toLowerCase(),
+    password: adminData.password,
     role: "admin",
     isActive: true,
   });
 
-  logger.info(`Admin user created: ${admin.email}`);
-  return admin;
+  logger.info(`Admin user created: ${user.email}`);
+  return user;
 };
 
 export const runMigrations = async () => {
-  // Mongoose auto-index handles indexes defined in models
-  // This is a no-op for now, but kept for future extensibility
-  logger.info("Migrations completed (Mongoose auto-index)");
+  logger.info("Mongoose auto-index will handle indexes on first connection");
+  return true;
 };

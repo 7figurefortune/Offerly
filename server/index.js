@@ -20,7 +20,7 @@ const __dirname = path.dirname(__filename);
 
 const PORT = process.env.PORT || 5000;
 
-const requiredEnvVars = ["MONGO_URI", "REDIS_URL"];
+const requiredEnvVars = ["MONGO_URI", "REDIS_URI"];
 const envFilePath = path.resolve(".env");
 
 const isInstallMode = !fs.existsSync(envFilePath) || 
