@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Server Installation</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { font-family: 'Inter', sans-serif; }
+  </style>
+</head>
+<body class="min-h-screen bg-gray-50 flex flex-col justify-center py-12 sm:px-6 lg:px-8">
+  <div class="sm:mx-auto sm:w-full sm:max-w-md">
+    <h1 class="text-center text-3xl font-bold text-gray-900">Server Installation</h1>
+    <p class="mt-2 text-center text-sm text-gray-600">
+      Configure your database connections and create the initial admin user.
+      <a href="/Documentation.html" class="text-blue-600 hover:text-blue-500 underline ml-1" target="_blank">Need help?</a>
+    </p>
+  </div>
+
+  <div class="mt-8 sm:mx-auto sm:w-full sm:max-w-md">
+    <div class="bg-white py-8 px-4 shadow sm:rounded-lg sm:px-10">
+      <form id="installForm" class="space-y-6" novalidate>
+        <div>
+          <h2 class="text-lg font-medium text-gray-900 mb-4">Database Configuration</h2>
+          
+          <div class="mb-4">
+            <label for="mongoUri" class="block text-sm font-medium text-gray-700">MongoDB URI</label>
+            <input type="text" id="mongoUri" name="mongoUri" required
+              class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+              placeholder="mongodb://localhost:27017/myapp or mongodb+srv://user:pass@cluster.mongodb.net/db"
+              autocomplete="off">
+            <p class="mt-1 text-xs text-gray-500">Format: mongodb://host:port/db or mongodb+srv://user:pass@cluster/db</p>
+          </div>
+
+          <div class="mb-4">
+            <label for="redisUri" class="block text-sm font-medium text-gray-700">Redis URI</label>
+            <input type="text" id="redisUri" name="redisUri" required
+              class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+              placeholder="redis://localhost:6379 or redis://:password@host:6379"
+              autocomplete="off">
+            <p class="mt-1 text-xs text-gray-500">Format: redis://host:port or redis://:password@host:port</p>
+          </div>
+        </div>
+
+        <div>
+          <h2 class="text-lg font-medium text-gray-900 mb-4">Admin User</h2>
+          
+          <div class="mb-4">
+            <label for="adminName" class="block text-sm font-medium text-gray-700">Name</label>
+            <input type="text" id="adminName" name="adminName" required
+              class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+              placeholder="John Doe"
+              autocomplete="name">
+          </div>
+
+          <div class="mb-4">
+            <label for="adminEmail" class="block text-sm font-medium text-gray-700">Email</label>
+            <input type="email" id="adminEmail" name="adminEmail" required
+              class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+              placeholder="admin@example.com"
+              autocomplete="email">
+          </div>
+
+          <div class="mb-4">
+            <label for="adminPassword" class="block text-sm font-medium text-gray-700">Password</label>
+            <input type="password" id="adminPassword" name="adminPassword" required minlength="6"
+              class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+              placeholder="••••••••"
+              autocomplete="new-password">
+            <p class="mt-1 text-xs text-gray-500">Minimum 6 characters</p>
+          </div>
+
+          <div class="mb-4">
+            <label for="adminConfirmPassword" class="block text-sm font-medium text-gray-700">Confirm Password</label>
+            <input type="password" id="adminConfirmPassword" name="adminConfirmPassword" required
+              class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+              placeholder="••••••••"
+              autocomplete="new-password">
+          </div>
+        </div>
+
+        <div id="errorContainer" class="hidden p-4 bg-red-50 border border-red-200 rounded-md">
+          <div class="flex">
+            <div class="flex-shrink-0">
+              <svg class="h-5 w-5 text-red-400" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"/></svg>
+            </div>
+            <div class="ml-3">
+              <h3 class="text-sm font-medium text-red-800" id="errorTitle">Error</h3>
+              <div class="mt-2 text-sm text-red-700" id="errorDetails"></div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <button type="submit" id="submitBtn"
+            class="w-full flex justify-center py-2 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:opacity-50 disabled:cursor-not-allowed">
+            <span id="btnText">Validate &amp; Install</span>
+            <svg id="btnSpinner" class="hidden animate-spin -ml-1 mr-2 h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+          </button>
+        </div>
+
+        <p class="mt-4 text-center text-sm text-gray-500">
+          After installation, the server will restart. You'll be redirected to the login page.
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      const form = document.getElementById('installForm');
+      const submitBtn = document.getElementById('submitBtn');
+      const btnText = document.getElementById('btnText');
+      const btnSpinner = document.getElementById('btnSpinner');
+      const errorContainer = document.getElementById('errorContainer');
+      const errorTitle = document.getElementById('errorTitle');
+      const errorDetails = document.getElementById('errorDetails');
+
+      let step = 'validate'; // 'validate' or 'complete'
+
+      function showError(title, details) {
+        errorTitle.textContent = title;
+        errorDetails.innerHTML = details;
+        errorContainer.classList.remove('hidden');
+      }
+
+      function hideError() {
+        errorContainer.classList.add('hidden');
+      }
+
+      function setLoading(loading) {
+        submitBtn.disabled = loading;
+        if (loading) {
+          btnText.textContent = step === 'validate' ? 'Validating...' : 'Installing...';
+          btnSpinner.classList.remove('hidden');
+        } else {
+          btnText.textContent = step === 'validate' ? 'Validate & Install' : 'Complete Installation';
+          btnSpinner.classList.add('hidden');
+        }
+      }
+
+      function validateForm() {
+        const mongoUri = document.getElementById('mongoUri').value.trim();
+        const redisUri = document.getElementById('redisUri').value.trim();
+        const adminName = document.getElementById('adminName').value.trim();
+        const adminEmail = document.getElementById('adminEmail').value.trim();
+        const adminPassword = document.getElementById('adminPassword').value;
+        const adminConfirmPassword = document.getElementById('adminConfirmPassword').value;
+
+        if (!mongoUri || !redisUri) {
+          showError('Validation Error', 'MongoDB URI and Redis URI are required');
+          return false;
+        }
+
+        if (step === 'complete') {
+          if (!adminName || !adminEmail || !adminPassword) {
+            showError('Validation Error', 'All admin fields are required');
+            return false;
+          }
+          if (adminPassword.length < 6) {
+            showError('Validation Error', 'Password must be at least 6 characters');
+            return false;
+          }
+          if (adminPassword !== adminConfirmPassword) {
+            showError('Validation Error', 'Passwords do not match');
+            return false;
+          }
+        }
+
+        return true;
+      }
+
+      async function callApi(endpoint, body) {
+        const response = await fetch(`/api/install/${endpoint}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'include',
+          body: JSON.stringify(body),
+        });
+        return response.json();
+      }
+
+      async function validateConnections() {
+        const mongoUri = document.getElementById('mongoUri').value.trim();
+        const redisUri = document.getElementById('redisUri').value.trim();
+
+        setLoading(true);
+        hideError();
+
+        try {
+          const result = await callApi('validate', { mongoUri, redisUri });
+          
+          if (result.valid) {
+            // Validation successful, switch to complete mode
+            step = 'complete';
+            btnText.textContent = 'Complete Installation';
+            showError('Success', 'Connections validated successfully! Please fill in admin details and click "Complete Installation".');
+            errorContainer.classList.remove('bg-red-50', 'border-red-200');
+            errorContainer.classList.add('bg-green-50', 'border-green-200');
+            errorTitle.classList.remove('text-red-800');
+            errorTitle.classList.add('text-green-800');
+            errorDetails.classList.remove('text-red-700');
+            errorDetails.classList.add('text-green-700');
+          } else {
+            const errors = [];
+            if (result.errors?.mongo) errors.push(`MongoDB: ${result.errors.mongo}`);
+            if (result.errors?.redis) errors.push(`Redis: ${result.errors.redis}`);
+            if (result.errors?.general) errors.push(result.errors.general);
+            showError('Connection Failed', errors.join('<br>'));
+          }
+        } catch (error) {
+          showError('Error', 'Failed to validate connections: ' + error.message);
+        } finally {
+          setLoading(false);
+        }
+      }
+
+      async function completeInstallation() {
+        const mongoUri = document.getElementById('mongoUri').value.trim();
+        const redisUri = document.getElementById('redisUri').value.trim();
+        const admin = {
+          name: document.getElementById('adminName').value.trim(),
+          email: document.getElementById('adminEmail').value.trim(),
+          password: document.getElementById('adminPassword').value,
+        };
+
+        setLoading(true);
+        hideError();
+
+        try {
+          const result = await callApi('complete', { mongoUri, redisUri, admin });
+          
+          if (result.success) {
+            showError('Success', 'Installation completed! The server is restarting...');
+            errorContainer.classList.remove('bg-red-50', 'border-red-200');
+            errorContainer.classList.add('bg-green-50', 'border-green-200');
+            errorTitle.classList.remove('text-red-800');
+            errorTitle.classList.add('text-green-800');
+            errorDetails.classList.remove('text-red-700');
+            errorDetails.classList.add('text-green-700');
+            
+            // Wait for server to restart, then redirect to login
+            setTimeout(() => {
+              window.location.href = '/login';
+            }, 3000);
+          } else {
+            showError('Installation Failed', result.message || 'Unknown error occurred');
+          }
+        } catch (error) {
+          showError('Error', 'Installation failed: ' + error.message);
+        } finally {
+          setLoading(false);
+        }
+      }
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        
+        if (!validateForm()) return;
+
+        if (step === 'validate') {
+          await validateConnections();
+        } else {
+          await completeInstallation();
+        }
+      });
+
+      // Check install status on load
+      async function checkStatus() {
+        try {
+          const response = await fetch('/api/install/status', { credentials: 'include' });
+          const data = await response.json();
+          if (data.installed) {
+            window.location.href = '/login';
+          }
+        } catch (error) {
+          // If status check fails, assume not installed
+        }
+      }
+
+      checkStatus();
+    })();
+  </script>
+</body>
+</html>

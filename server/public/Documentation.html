@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Installation Guide</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    * { font-family: 'Inter', sans-serif; }
+    code, pre { font-family: 'JetBrains Mono', monospace; }
+    .prose { max-width: none; }
+  </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+  <!-- Navigation -->
+  <nav class="bg-white shadow-sm sticky top-0 z-50 border-b border-gray-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between h-16">
+        <div class="flex items-center">
+          <h1 class="text-xl font-bold text-gray-900">Installation Guide</h1>
+        </div>
+        <div class="flex items-center space-x-4">
+          <a href="/install" class="text-sm text-blue-600 hover:text-blue-500 font-medium">Run Installer</a>
+          <a href="/login" class="text-sm text-gray-600 hover:text-gray-900">Login</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+      <!-- Sidebar -->
+      <aside class="lg:col-span-1">
+        <nav class="sticky top-24 space-y-1" aria-label="Table of contents">
+          <h2 class="px-3 py-2 text-xs font-semibold text-gray-500 uppercase tracking-wider">Contents</h2>
+          <ul class="space-y-1">
+            <li><a href="#prerequisites" class="toc-link block px-3 py-2 text-sm text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-md">Prerequisites</a></li>
+            <li><a href="#server-setup" class="toc-link block px-3 py-2 text-sm text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-md">Server Setup</a></li>
+            <li><a href="#mongodb-setup" class="toc-link block px-3 py-2 text-sm text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-md">MongoDB Setup</a></li>
+            <li><a href="#redis-setup" class="toc-link block px-3 py-2 text-sm text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-md">Redis Setup</a></li>
+            <li><a href="#running-installer" class="toc-link block px-3 py-2 text-sm text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-md">Running the Installer</a></li>
+            <li><a href="#post-install" class="toc-link block px-3 py-2 text-sm text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-md">Post-Install Configuration</a></li>
+            <li><a href="#troubleshooting" class="toc-link block px-3 py-2 text-sm text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-md">Troubleshooting</a></li>
+          </ul>
+        </nav>
+      </aside>
+
+      <!-- Main Content -->
+      <article class="lg:col-span-3 prose prose-gray lg:prose-xl max-w-none">
+        <section id="prerequisites" class="mb-12">
+          <h2 class="text-2xl font-bold text-gray-900 mb-4 border-b border-gray-200 pb-2">Prerequisites</h2>
+          <p class="text-gray-600 mb-6">Before starting the installation, ensure you have the following installed on your server:</p>
+          
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+            <div class="bg-white p-4 rounded-lg border border-gray-200">
+              <h3 class="font-semibold text-gray-900 mb-2 flex items-center">
+                <svg class="w-5 h-5 text-green-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                Node.js 18+
+              </h3>
+              <p class="text-sm text-gray-600">Required for running the application. <a href="https://nodejs.org/" target="_blank" class="text-blue-600 underline">Download</a></p>
+            </div>
+            <div class="bg-white p-4 rounded-lg border border-gray-200">
+              <h3 class="font-semibold text-gray-900 mb-2 flex items-center">
+                <svg class="w-5 h-5 text-green-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                MongoDB 5.0+
+              </h3>
+              <p class="text-sm text-gray-600">Database server. Can be local or MongoDB Atlas. <a href="https://www.mongodb.com/try/download/community" target="_blank" class="text-blue-600 underline">Download</a></p>
+            </div>
+            <div class="bg-white p-4 rounded-lg border border-gray-200">
+              <h3 class="font-semibold text-gray-900 mb-2 flex items-center">
+                <svg class="w-5 h-5 text-green-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                Redis 6.0+
+              </h3>
+              <p class="text-sm text-gray-600">In-memory cache/session store. <a href="https://redis.io/download/" target="_blank" class="text-blue-600 underline">Download</a></p>
+            </div>
+            <div class="bg-white p-4 rounded-lg border border-gray-200">
+              <h3 class="font-semibold text-gray-900 mb-2 flex items-center">
+                <svg class="w-5 h-5 text-green-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                PM2 (recommended)
+              </h3>
+              <p class="text-sm text-gray-600">Process manager for production. <code class="bg-gray-100 px-1 rounded">npm install -g pm2</code></p>
+            </div>
+          </div>
+
+          <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
+            <h3 class="font-semibold text-yellow-800 mb-2">⚠ Important Notes</h3>
+            <ul class="text-sm text-yellow-700 space-y-1 list-disc list-inside">
+              <li>The installer requires write access to the project directory to create <code class="bg-yellow-100 px-1 rounded">.env</code></li>
+              <li>After installation, the server <strong>restarts automatically</strong> — ensure PM2/systemd/Docker is configured to restart the process</li>
+              <li>All configuration is stored in <code class="bg-yellow-100 px-1 rounded">.env</code> — keep this file secure</li>
+            </ul>
+          </div>
+        </section>
+
+        <section id="server-setup" class="mb-12">
+          <h2 class="text-2xl font-bold text-gray-900 mb-4 border-b border-gray-200 pb-2">Server Setup</h2>
+          
+          <h3 class="text-xl font-semibold text-gray-900 mb-3">1. Clone the Repository</h3>
+          <pre class="bg-gray-900 text-green-300 p-4 rounded-lg overflow-x-auto"><code>git clone &lt;your-repo-url&gt;
+cd &lt;project-directory&gt;</code></pre>
+
+          <h3 class="text-xl font-semibold text-gray-900 mt-6 mb-3">2. Install Dependencies</h3>
+          <pre class="bg-gray-900 text-green-300 p-4 rounded-lg overflow-x-auto"><code># Server dependencies
+cd server
+npm install
+
+# Client dependencies (if building frontend)
+cd ../client
+npm install
+npm run build</code></pre>
+
+          <h3 class="text-xl font-semibold text-gray-900 mt-6 mb-3">3. Start the Server (Install Mode)</h3>
+          <p class="text-gray-600 mb-3">On first run <strong>without a <code class="bg-gray-100 px-1 rounded">.env</code> file</strong>, the server starts in install mode:</p>
+          <pre class="bg-gray-900 text-green-300 p-4 rounded-lg overflow-x-auto"><code>cd server
+npm start</code></pre>
+          <p class="text-gray-600 mt-2">The server will start on <code class="bg-gray-100 px-1 rounded">http://localhost:5000</code> (or configured PORT) and serve the installation page at <code class="bg-gray-100 px-1 rounded">/install</code>.</p>
+        </section>
+
+        <section id="mongodb-setup" class="mb-12">
+          <h2 class="text-2xl font-bold text-gray-900 mb-4 border-b border-gray-200 pb-2">MongoDB Setup</h2>
+          
+          <h3 class="text-xl font-semibold text-gray-900 mb-3">Option A: Local MongoDB</h3>
+          <p class="text-gray-600 mb-3">Install MongoDB locally and start the service:</p>
+          <pre class="bg-gray-900 text-green-300 p-4 rounded-lg overflow-x-auto"><code># Ubuntu/Debian
+sudo apt update && sudo apt install -y mongodb
+sudo systemctl start mongodb
+sudo systemctl enable mongodb
+
+# macOS (Homebrew)
+brew tap mongodb/brew
+brew install mongodb-community
+brew services start mongodb/brew/mongodb-community</code></pre>
+          <p class="text-gray-600 mt-3">Default connection URI: <code class="bg-gray-100 px-1 rounded">mongodb://localhost:27017/your-db-name</code></p>
+
+          <h3 class="text-xl font-semibold text-gray-900 mt-6 mb-3">Option B: MongoDB Atlas (Cloud)</h3>
+          <ol class="list-decimal list-inside text-gray-600 space-y-2">
+            <li>Create an account at <a href="https://www.mongodb.com/atlas" target="_blank" class="text-blue-600 underline">MongoDB Atlas</a></li>
+            <li>Create a new cluster (free tier available)</li>
+            <li>Create a database user with read/write permissions</li>
+            <li>Whitelist your server IP (or 0.0.0.0/0 for all)</li>
+            <li>Get the connection string from "Connect → Drivers"</li>
+          </ol>
+          <p class="text-gray-600 mt-3">Connection URI format:</p>
+          <pre class="bg-gray-900 text-green-300 p-4 rounded-lg overflow-x-auto"><code>mongodb+srv://&lt;username&gt;:&lt;password&gt;@&lt;cluster&gt;.mongodb.net/&lt;dbname&gt;?retryWrites=true&w=majority</code></pre>
+
+          <div class="bg-blue-50 border border-blue-200 rounded-lg p-4 mt-4">
+            <h3 class="font-semibold text-blue-800 mb-2">💡 Tips</h3>
+            <ul class="text-sm text-blue-700 space-y-1 list-disc list-inside">
+              <li>Replace <code class="bg-blue-100 px-1 rounded">&lt;password&gt;</code> with your actual database user password</li>
+              <li>Use a dedicated database name (e.g., <code class="bg-blue-100 px-1 rounded">myapp_production</code>)</li>
+              <li>Enable TLS/SSL (default on Atlas)</li>
+            </ul>
+          </div>
+        </section>
+
+        <section id="redis-setup" class="mb-12">
+          <h2 class="text-2xl font-bold text-gray-900 mb-4 border-b border-gray-200 pb-2">Redis Setup</h2>
+          
+          <h3 class="text-xl font-semibold text-gray-900 mb-3">Option A: Local Redis</h3>
+          <p class="text-gray-600 mb-3">Install and start Redis locally:</p>
+          <pre class="bg-gray-900 text-green-300 p-4 rounded-lg overflow-x-auto"><code># Ubuntu/Debian
+sudo apt update && sudo apt install -y redis-server
+sudo systemctl start redis-server
+sudo systemctl enable redis-server
+
+# macOS (Homebrew)
+brew install redis
+brew services start redis</code></pre>
+          <p class="text-gray-600 mt-3">Default connection URI: <code class="bg-gray-100 px-1 rounded">redis://localhost:6379</code></p>
+
+          <h3 class="text-xl font-semibold text-gray-900 mt-6 mb-3">Option B: Redis with Password</h3>
+          <p class="text-gray-600 mb-3">Edit <code class="bg-gray-100 px-1 rounded">/etc/redis/redis.conf</code>:</p>
+          <pre class="bg-gray-900 text-green-300 p-4 rounded-lg overflow-x-auto"><code>requirepass your-strong-password
+bind 0.0.0.0  # Allow external connections (adjust as needed)</code></pre>
+          <p class="text-gray-600 mt-3">Restart Redis:</p>
+          <pre class="bg-gray-900 text-green-300 p-4 rounded-lg overflow-x-auto"><code>sudo systemctl restart redis-server</code></pre>
+          <p class="text-gray-600 mt-3">Connection URI: <code class="bg-gray-100 px-1 rounded">redis://:your-strong-password@localhost:6379</code></p>
+
+          <h3 class="text-xl font-semibold text-gray-900 mt-6 mb-3">Option C: Managed Redis (Cloud)</h3>
+          <p class="text-gray-600 mb-3">Use services like:</p>
+          <ul class="list-disc list-inside text-gray-600 space-y-1">
+            <li><a href="https://redis.com/try-free/" target="_blank" class="text-blue-600 underline">Redis Cloud</a> (free tier available)</li>
+            <li><a href="https://aws.amazon.com/elasticache/" target="_blank" class="text-blue-600 underline">AWS ElastiCache</a></li>
+            <li><a href="https://cloud.google.com/memorystore" target="_blank" class="text-blue-600 underline">Google Cloud Memorystore</a></li>
+            <li><a href="https://azure.microsoft.com/en-us/services/cache/" target="_blank" class="text-blue-600 underline">Azure Cache for Redis</a></li>
+          </ul>
+          <p class="text-gray-600 mt-3">Connection URI format: <code class="bg-gray-100 px-1 rounded">redis://:password@host:port</code> or <code class="bg-gray-100 px-1 rounded">rediss://:password@host:port</code> (TLS)</p>
+        </section>
+
+        <section id="running-installer" class="mb-12">
+          <h2 class="text-2xl font-bold text-gray-900 mb-4 border-b border-gray-200 pb-2">Running the Installer</h2>
+          
+          <p class="text-gray-600 mb-6">Once your server is running in install mode, open your browser and navigate to:</p>
+          <div class="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-6">
+            <code class="text-lg font-mono text-blue-800">http://your-server-ip:5000/install</code>
+          </div>
+
+          <h3 class="text-xl font-semibold text-gray-900 mb-3">Installation Form Fields</h3>
+          <dl class="space-y-4 text-gray-600">
+            <div class="bg-white p-4 rounded-lg border border-gray-200">
+              <dt class="font-semibold text-gray-900">MongoDB URI</dt>
+              <dd class="text-sm mt-1">Your MongoDB connection string (see <a href="#mongodb-setup" class="text-blue-600 underline">MongoDB Setup</a>)</dd>
+            </div>
+            <div class="bg-white p-4 rounded-lg border border-gray-200">
+              <dt class="font-semibold text-gray-900">Redis URI</dt>
+              <dd class="text-sm mt-1">Your Redis connection string (see <a href="#redis-setup" class="text-blue-600 underline">Redis Setup</a>)</dd>
+            </div>
+            <div class="bg-white p-4 rounded-lg border border-gray-200">
+              <dt class="font-semibold text-gray-900">Admin Name</dt>
+              <dd class="text-sm mt-1">Display name for the initial admin user</dd>
+            </div>
+            <div class="bg-white p-4 rounded-lg border border-gray-200">
+              <dt class="font-semibold text-gray-900">Admin Email</dt>
+              <dd class="text-sm mt-1">Email for the admin account (used for login)</dd>
+            </div>
+            <div class="bg-white p-4 rounded-lg border border-gray-200">
+              <dt class="font-semibold text-gray-900">Admin Password</dt>
+              <dd class="text-sm mt-1">Minimum 6 characters. Store securely!</dd>
+            </div>
+          </dl>
+
+          <h3 class="text-xl font-semibold text-gray-900 mt-6 mb-3">Installation Steps</h3>
+          <ol class="list-decimal list-inside space-y-4 text-gray-600">
+            <li>Enter your MongoDB URI and Redis URI</li>
+            <li>Click <strong>"Validate & Install"</strong> — the system tests both connections</li>
+            <li>If validation succeeds, fill in the admin user details</li>
+            <li>Click <strong>"Complete Installation"</strong></li>
+            <li>The server writes <code class="bg-gray-100 px-1 rounded">.env</code>, creates the admin user, and <strong>restarts</strong></li>
+            <li>After restart (3-5 seconds), you'll be redirected to <code class="bg-gray-100 px-1 rounded">/login</code></li>
+          </ol>
+
+          <div class="bg-green-50 border border-green-200 rounded-lg p-4 mt-6">
+            <h3 class="font-semibold text-green-800 mb-2">✓ Success Indicators</h3>
+            <ul class="text-sm text-green-700 space-y-1 list-disc list-inside">
+              <li>Green checkmark after validation</li>
+              <li>"Installation completed! The server is restarting..." message</li>
+              <li>Automatic redirect to login page</li>
+              <li><code class="bg-green-100 px-1 rounded">.env</code> file created in server root</li>
+            </ul>
+          </div>
+        </section>
+
+        <section id="post-install" class="mb-12">
+          <h2 class="text-2xl font-bold text-gray-900 mb-4 border-b border-gray-200 pb-2">Post-Install Configuration</h2>
+          
+          <h3 class="text-xl font-semibold text-gray-900 mb-3">1. PM2 Process Management (Recommended)</h3>
+          <p class="text-gray-600 mb-3">Create a PM2 ecosystem file:</p>
+          <pre class="bg-gray-900 text-green-300 p-4 rounded-lg overflow-x-auto"><code># ecosystem.config.js
+module.exports = {
+  apps: [{
+    name: 'myapp',
+    script: './server/index.js',
+    cwd: '/path/to/project',
+    instances: 1,
+    autorestart: true,
+    watch: false,
+    max_memory_restart: '1G',
+    env: {
+      NODE_ENV: 'production',
+      PORT: 5000
+    },
+    error_file: './logs/pm2-error.log',
+    out_file: './logs/pm2-out.log',
+    log_file: './logs/pm2-combined.log',
+    time: true
+  }]
+};</code></pre>
+          <p class="text-gray-600 mt-3">Start with PM2:</p>
+          <pre class="bg-gray-900 text-green-300 p-4 rounded-lg overflow-x-auto"><code>pm2 start ecosystem.config.js
+pm2 save
+pm2 startup  # Follow instructions to enable auto-start on boot</code></pre>
+
+          <h3 class="text-xl font-semibold text-gray-900 mt-6 mb-3">2. Nginx Reverse Proxy</h3>
+          <p class="text-gray-600 mb-3">Example Nginx configuration:</p>
+          <pre class="bg-gray-900 text-green-300 p-4 rounded-lg overflow-x-auto"><code>server {
+    listen 80;
+    server_name your-domain.com;
+
+    location / {
+        proxy_pass http://localhost:5000;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection 'upgrade';
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_cache_bypass $http_upgrade;
+        
+        # For WebSocket support
+        proxy_read_timeout 86400;
+    }
+}</code></pre>
+
+          <h3 class="text-xl font-semibold text-gray-900 mt-6 mb-3">3. SSL with Let's Encrypt</h3>
+          <pre class="bg-gray-900 text-green-300 p-4 rounded-lg overflow-x-auto"><code>sudo certbot --nginx -d your-domain.com</code></pre>
+
+          <h3 class="text-xl font-semibold text-gray-900 mt-6 mb-3">4. Firewall</h3>
+          <pre class="bg-gray-900 text-green-300 p-4 rounded-lg overflow-x-auto"><code># Allow HTTP/HTTPS
+sudo ufw allow 'Nginx Full'
+sudo ufw enable</code></pre>
+
+          <h3 class="text-xl font-semibold text-gray-900 mt-6 mb-3">5. Environment Variables Reference</h3>
+          <p class="text-gray-600 mb-3">The installer creates <code class="bg-gray-100 px-1 rounded">.env</code> with these variables:</p>
+          <table class="w-full text-sm text-left text-gray-600 border border-gray-200 rounded-lg overflow-hidden">
+            <thead class="bg-gray-100 text-gray-900">
+              <tr><th class="p-3 border-b border-gray-200">Variable</th><th class="p-3 border-b border-gray-200">Description</th><th class="p-3 border-b border-gray-200">Example</th></tr>
+            </thead>
+            <tbody>
+              <tr class="border-t border-gray-200"><td class="p-3 font-mono">MONGO_URI</td><td class="p-3">MongoDB connection string</td><td class="p-3 font-mono">mongodb://localhost:27017/app</td></tr>
+              <tr class="border-t border-gray-200"><td class="p-3 font-mono">REDIS_URL</td><td class="p-3">Redis connection string</td><td class="p-3 font-mono">redis://localhost:6379</td></tr>
+              <tr class="border-t border-gray-200"><td class="p-3 font-mono">JWT_SECRET</td><td class="p-3">Auto-generated 64-char secret</td><td class="p-3 font-mono">a1b2c3d4...</td></tr>
+              <tr class="border-t border-gray-200"><td class="p-3 font-mono">PORT</td><td class="p-3">Server port</td><td class="p-3 font-mono">5000</td></tr>
+              <tr class="border-t border-gray-200"><td class="p-3 font-mono">NODE_ENV</td><td class="p-3">Environment mode</td><td class="p-3 font-mono">production</td></tr>
+              <tr class="border-t border-gray-200"><td class="p-3 font-mono">CLIENT_URL</td><td class="p-3">Frontend URL for CORS</td><td class="p-3 font-mono">https://app.example.com</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section id="troubleshooting" class="mb-12">
+          <h2 class="text-2xl font-bold text-gray-900 mb-4 border-b border-gray-200 pb-2">Troubleshooting</h2>
+          
+          <div class="space-y-6">
+            <div class="bg-white p-6 rounded-lg border border-gray-200">
+              <h3 class="font-semibold text-gray-900 mb-2 flex items-center">
+                <svg class="w-5 h-5 text-red-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                MongoDB Connection Failed
+              </h3>
+              <ul class="text-sm text-gray-600 space-y-1 list-disc list-inside">
+                <li>Verify MongoDB is running: <code class="bg-gray-100 px-1 rounded">systemctl status mongodb</code></li>
+                <li>Check URI format — include database name at the end</li>
+                <li>For Atlas: ensure IP is whitelisted and username/password are correct</li>
+                <li>Test with <code class="bg-gray-100 px-1 rounded">mongosh "your-uri"</code> from the server</li>
+              </ul>
+            </div>
+
+            <div class="bg-white p-6 rounded-lg border border-gray-200">
+              <h3 class="font-semibold text-gray-900 mb-2 flex items-center">
+                <svg class="w-5 h-5 text-red-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                Redis Connection Failed
+              </h3>
+              <ul class="text-sm text-gray-600 space-y-1 list-disc list-inside">
+                <li>Verify Redis is running: <code class="bg-gray-100 px-1 rounded">systemctl status redis-server</code></li>
+                <li>Test with <code class="bg-gray-100 px-1 rounded">redis-cli -u "your-uri" ping</code> (should return PONG)</li>
+                <li>If using password: ensure <code class="bg-gray-100 px-1 rounded">requirepass</code> is set in redis.conf</li>
+                <li>Check firewall: port 6379 must be accessible</li>
+              </ul>
+            </div>
+
+            <div class="bg-white p-6 rounded-lg border border-gray-200">
+              <h3 class="font-semibold text-gray-900 mb-2 flex items-center">
+                <svg class="w-5 h-5 text-red-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                Permission Denied Writing .env
+              </h3>
+              <ul class="text-sm text-gray-600 space-y-1 list-disc list-inside">
+                <li>Ensure the user running Node.js has write permission to the project directory</li>
+                <li>Fix with: <code class="bg-gray-100 px-1 rounded">chown -R $USER:$USER /path/to/project</code></li>
+                <li>Or run: <code class="bg-gray-100 px-1 rounded">chmod 755 /path/to/project</code></li>
+              </ul>
+            </div>
+
+            <div class="bg-white p-6 rounded-lg border border-gray-200">
+              <h3 class="font-semibold text-gray-900 mb-2 flex items-center">
+                <svg class="w-5 h-5 text-red-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                Server Doesn't Restart After Install
+              </h3>
+              <ul class="text-sm text-gray-600 space-y-1 list-disc list-inside">
+                <li>The installer calls <code class="bg-gray-100 px-1 rounded">process.exit(0)</code> — a process manager must restart it</li>
+                <li>With PM2: ensure <code class="bg-gray-100 px-1 rounded">autorestart: true</code> in ecosystem config</li>
+                <li>With systemd: ensure <code class="bg-gray-100 px-1 rounded">Restart=always</code> in service file</li>
+                <li>With Docker: ensure <code class="bg-gray-100 px-1 rounded">restart: unless-stopped</code> in docker-compose</li>
+              </ul>
+            </div>
+
+            <div class="bg-white p-6 rounded-lg border border-gray-200">
+              <h3 class="font-semibold text-gray-900 mb-2 flex items-center">
+                <svg class="w-5 h-5 text-red-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                CORS Errors During Installation
+              </h3>
+              <ul class="text-sm text-gray-600 space-y-1 list-disc list-inside">
+                <li>Install API uses permissive CORS (<code class="bg-gray-100 px-1 rounded">origin: true</code>)</li>
+                <li>Access install page via the same origin as API calls</li>
+                <li>If using IP address, ensure you access via IP (not localhost)</li>
+                <li>Check browser console for specific CORS error details</li>
+              </ul>
+            </div>
+
+            <div class="bg-white p-6 rounded-lg border border-gray-200">
+              <h3 class="font-semibold text-gray-900 mb-2 flex items-center">
+                <svg class="w-5 h-5 text-red-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                Admin User Already Exists
+              </h3>
+              <ul class="text-sm text-gray-600 space-y-1 list-disc list-inside">
+                <li>This shouldn't happen in install mode (no .env = fresh DB)</li>
+                <li>If re-running install, drop the database first or use a different DB name</li>
+                <li>Or manually delete the user from MongoDB: <code class="bg-gray-100 px-1 rounded">db.users.deleteOne({email: "admin@example.com"})</code></li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <footer class="border-t border-gray-200 pt-8 mt-12">
+          <p class="text-center text-gray-500 text-sm">
+            Installation Guide • Accessible anytime at <code class="bg-gray-100 px-1 rounded">/Documentation.html</code>
+          </p>
+          <p class="text-center text-gray-400 text-xs mt-2">
+            After installation, this page remains available for reference.
+          </p>
+        </footer>
+      </article>
+    </div>
+  </main>
+
+  <script>
+    // Highlight active TOC link on scroll
+    const sections = document.querySelectorAll('article section[id]');
+    const tocLinks = document.querySelectorAll('.toc-link');
+    
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          tocLinks.forEach(link => {
+            link.classList.toggle('bg-blue-50', link.getAttribute('href') === '#' + entry.target.id);
+            link.classList.toggle('text-blue-700', link.getAttribute('href') === '#' + entry.target.id);
+            link.classList.toggle('font-medium', link.getAttribute('href') === '#' + entry.target.id);
+          });
+        }
+      });
+    }, { rootMargin: '-100px 0px -66%' });
+    
+    sections.forEach(section => observer.observe(section));
+  </script>
+</body>
+</html>

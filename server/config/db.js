@@ -1,12 +1,17 @@
 import mongoose from "mongoose";
-import logger from "./logger.js"
+import logger from "./logger.js";
 
-export const connectDB = async () => {
+export const connectDB = async (uri) => {
+  const mongoUri = uri || process.env.MONGO_URI;
+  if (!mongoUri) {
+    throw new Error("MONGO_URI is not defined");
+  }
   try {
-    await mongoose.connect(process.env.MONGO_URI);
+    await mongoose.connect(mongoUri);
     logger.info("MongoDB Connected");
+    return mongoose.connection;
   } catch (error) {
     logger.error("MongoDB Connection failed:", error.message);
-    process.exit(1);
+    throw error;
   }
 };
