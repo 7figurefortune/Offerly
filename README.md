@@ -222,9 +222,3 @@ You can explore the live demo at [offerly-sigma.vercel.app/login](https://offerl
 **Cookie-based sessions over localStorage** — Auth tokens are stored in `httpOnly` cookies, not localStorage. This prevents XSS-based token theft — a common vulnerability in SPA auth implementations.
 
 ---
-
-## Author
-
-**Ritik Kumar Gupta** — Full Stack Engineer
-
-[Portfolio](https://ritik2513.vercel.app) · [LinkedIn](https://www.linkedin.com/in/ritik-gupta-a69253229/) · [GitHub](https://github.com/Ritik2513) · [ritikgupta2513@gmail.com](mailto:ritikgupta2513@gmail.com)
